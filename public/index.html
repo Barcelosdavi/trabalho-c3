@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trabalho C3 — Gerenciador de Tarefas Seguro</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>TaskSecure C3</h1>
+      <span class="subtitle">JWT + RBAC + Prisma</span>
+    </div>
+    <div id="user-info" class="hidden">
+      <span id="user-badge"></span>
+      <button id="btn-refresh-manual" class="btn-secondary">Rotacionar Token</button>
+      <button id="btn-logout" class="btn-danger">Sair</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="auth-section" class="card">
+      <div class="tabs">
+        <button id="tab-login" class="active">Entrar</button>
+        <button id="tab-register">Criar Conta</button>
+      </div>
+
+      <form id="login-form">
+        <h2>Login</h2>
+        <input type="email" id="login-email" placeholder="Seu e-mail" required />
+        <input type="password" id="login-senha" placeholder="Sua senha" required />
+        <button type="submit">Acessar Painel</button>
+      </form>
+
+      <form id="register-form" class="hidden">
+        <h2>Cadastro de Usuário</h2>
+        <input type="text" id="reg-nome" placeholder="Nome completo" required />
+        <input type="email" id="reg-email" placeholder="E-mail" required />
+        <input type="password" id="reg-senha" placeholder="Senha (mínimo 6 caracteres)" required />
+        <select id="reg-role">
+          <option value="USER">Perfil: USER (Usuário Comum)</option>
+          <option value="ADMIN">Perfil: ADMIN (Administrador)</option>
+        </select>
+        <button type="submit">Cadastrar</button>
+      </form>
+
+      <p id="auth-msg" class="msg"></p>
+    </section>
+
+    <section id="dashboard-section" class="hidden">
+      <div class="card">
+        <h2>Nova Tarefa</h2>
+        <form id="task-form" class="inline-form">
+          <input type="text" id="task-titulo" placeholder="Título da tarefa" required />
+          <input type="text" id="task-desc" placeholder="Descrição (opcional)" />
+          <button type="submit">Adicionar</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 id="tasks-title">Minhas Tarefas</h2>
+          <span id="task-count" class="pill">0</span>
+        </div>
+        <ul id="task-list"></ul>
+      </div>
+
+      <div id="admin-panel" class="card admin-border hidden">
+        <h2>Área Exclusiva ADMIN (`/api/admin/*`)</h2>
+        <div class="actions" style="margin-bottom: 1rem;">
+          <button id="btn-load-users">Listar Usuários</button>
+          <button id="btn-load-audit" class="btn-secondary">Ver Logs de Auditoria</button>
+        </div>
+        <ul id="admin-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
